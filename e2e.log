@@ -1,0 +1,114 @@
+tests: language_en, tooltips, fb2k_prefs, folders, sound_ai  (≈110 s)
+· every screen, language=en
+  ok   en: no page errors []
+  ok   en: every string has a translation []
+  ok   en: no Russian interface text on screen []
+  ok   en: <html lang="en">
+  ok   en mini.html: no Russian interface text []
+  ok   en mini.html: no page errors []
+  ok   en canvas.html: no Russian interface text []
+  ok   en canvas.html: no page errors []
+  (17 s)
+· tooltips
+  ok   #btnOrder: the theme tooltip shows ('Order: In order')
+  ok   #btnOrder: the native title tooltip is suppressed
+  ok   #btnOrder: the tooltip sits next to the element and inside the window
+  ok   #btnOrder: the element keeps an accessible name
+  ok   #btnOrder: a key press hides it
+  ok   #btnSidebar: the theme tooltip shows ('Collapse sidebar')
+  ok   #btnSidebar: the native title tooltip is suppressed
+  ok   #btnSidebar: the tooltip sits next to the element and inside the window
+  ok   #btnSidebar: the element keeps an accessible name
+  ok   #btnSidebar: a key press hides it
+  ok   #btnFull: the theme tooltip shows ('Canvas — full-screen mode (F)')
+  ok   #btnFull: the native title tooltip is suppressed
+  ok   #btnFull: the tooltip sits next to the element and inside the window
+  ok   #btnFull: the element keeps an accessible name
+  ok   #btnFull: a key press hides it
+  ok   #sidebar .nav-item[data-view=settings]: the theme tooltip shows ('Settings')
+  ok   #sidebar .nav-item[data-view=settings]: the native title tooltip is suppressed
+  ok   #sidebar .nav-item[data-view=settings]: the tooltip sits next to the element and inside the window
+  ok   #sidebar .nav-item[data-view=settings]: the element keeps an accessible name
+  ok   #sidebar .nav-item[data-view=settings]: a key press hides it
+  ok   expanded sidebar items show no redundant tooltip
+  ok   no page errors []
+  (9 s)
+· Settings → foobar2000
+  ok   the output device in effect is shown
+  ok   picking a device switches foobar2000 output
+  ok   the picker shows the new device
+  ok   ReplayGain source mode is written
+  ok   the buffer slider writes milliseconds (debounced)
+  ok   the active DSP preset is shown
+  ok   library folders are listed with track counts
+  ok   Advanced search finds an entry with its path ['Create ID3v2 tags when writing MP3\nTagging']
+  ok   a non-default entry is marked
+  ok   a checkbox entry is written
+  ok   an integer entry is written on Enter
+  ok   an entry can be reset to its default
+  ok   the tree opens branch by branch; a radio entry is selected
+  ok   the native Preferences dialog is one click away
+  ok   no page errors []
+  (9 s)
+· Library → Folders: the tree from the library, tiles and tracks, the filter, back and up, play / queue / Explorer, show an album's folder, files not in the library
+  ok   the artists' folders of D:\Music ['Blue Hours', 'Fern Assembly', 'Lumen Arcade', 'Mirage Theory', 'Неизвестный Бэнд', 'Тихий Час']
+  ok   the single root folder is where the tree starts ['D:\\Music']
+  ok   the header says Folders
+  ok   the mode is remembered
+  ok   a step into a folder ['D:\\Music', 'Lumen Arcade']
+  ok   an album's folder is named by its tags ['Lumen Arcade · 2021', 'Lumen Arcade · 2023', 'Lumen Arcade · 2021']
+  ok   a folder's own tracks (8)
+  ok   rows link the artist and can be liked
+  ok   Backspace goes back ['D:\\Music', 'Lumen Arcade']
+  ok   Alt+↑ goes up ['D:\\Music']
+  ok   the filter finds tracks in every folder below (13)
+  ok   and gives the folder back when cleared
+  ok   «Play» plays the folder and everything below it [['library.addToPlaylist', 143], ['playlist.playTrack', 0]]
+  ok   a folder can be queued from its menu
+  ok   the folder menu ['Play', 'Shuffle', 'Queue', 'Add to playlist…›', 'Show in Explorer', 'Show files not in the library']
+  ok   back to the albums
+  ok   «Show folder in library» opens the album's folder, its first track marked (Nightdrive, 1)
+  ok   audio files the library does not have are listed, marked; pictures are not ['bonus track not in the library']
+  ok   and can be played
+  ok   a file removed from a network share is kept in the profile first {'r': True, 'kept': True, 'del': ['trash=false']}
+  ok   no page errors []
+  (17 s)
+· sound analysis (neural network, stand-in models)
+fake assets in /home/runner/work/gatefold-foobar2000/gatefold-foobar2000/tests/.ml-fake/models {'danceability.onnx': 10483, 'discogs-effnet.onnx': 2539916, 'mood_acoustic.onnx': 10484, 'mood_aggressive.onnx': 10486, 'mood_electronic.onnx': 10486, 'mood_happy.onnx': 10481, 'mood_party.onnx': 10481, 'mood_relaxed.onnx': 10483, 'mood_sad.onnx': 10479, 'ort-wasm-simd-threaded.wasm': 11210254, 'voice_instrumental.onnx': 10489}
+  ok   every track of the library gets analysed (Done: 143)
+  ok   the models come from the ml-assets branch ['manifest.json', 'ort-wasm-simd-threaded.wasm', 'discogs-effnet.onnx', 'mood_aggressive.onnx', 'mood_relaxed.onnx']
+  ok   the cost per track is on the status tooltip
+  ok   the analysis speed is a setting
+  ok   «Maximum» runs several networks at once (3)
+  ok   Now Playing shows the genre from MusicBrainz [['Outrun', 'MusicBrainz\nNetwork: Style 219 86% · Style 371 85% · Style 379 85% · Style 13 83% · Style 110 82% · Style 136 82%'], ['Synthwave', 'MusicBrainz\nNetwork: Style 219 86% · Style 371 85% · Style 379 85% · Style 13 83% · Style 110 82% · Style 136 82%']]
+  ok   and what the network hears, on hover
+  ok   MusicBrainz is asked by artist name (14 requests)
+  ok   unknown artists get the genres of close-sounding ones [{'name': 'Synthwave', 'src': 'sound', 'w': 0.7066660023493752, 'audio': None}, {'name': 'Dark Ambient', 'src': 'sound', 'w': 0.45499884089714804, 'audio': None}]
+  ok   «Similar» makes a playlist of close-sounding tracks (Like «Afterglow», 14)
+  ok   tracks that sound different are left out ['Lumen Arcade', 'Тихий Час', 'Тихий Час', 'Тихий Час', 'Mirage Theory', 'Mirage Theory', 'Неизвестный Бэнд', 'Mirage Theory', 'Неизвестный Бэнд', 'Lumen Arcade', 'Lumen Arcade', 'Lumen Arcade', None, 'Неизвестный Бэнд']
+  ok   at most three tracks per artist {None: 1, 'Тихий Час': 3, 'Mirage Theory': 3, 'Неизвестный Бэнд': 3, 'Lumen Arcade': 3}
+    radio: Mirage Theory 0.30 fit 0.49 | Неизвестный Бэнд 0.18 fit 0.76 | Тихий Час 0.16 fit 0.51
+  ok   the radio fills up (25)
+  ok   tracks that sound different stay out (0 of 25)
+  ok   never the same artist twice in a row
+  ok   intros, interludes and short pieces stay out of mood playlists [False, False, False, False, True, True]
+  ok   instrumental = the voice wins (almost) no part of the track, not «half instrumental» on average [False, False, False, True, True, True, False]
+  ok   a mood recipe counts the matching tracks (129
+tracks match right now)
+  ok   and makes the playlist (Calm)
+  ok   the next playlist of the same mood is (almost) all new tracks {'overlap': 0, 'covered': 583, 'topHalf': 24, 'small': 50, 'twice': 0, 'n': 50}
+  ok   a dozen playlists go round the library, not the same top 583
+  FAIL better matches are still likelier 24 of 50
+  ok   a small pool still fills the playlist 50
+  ok   no artist twice in a row 0
+  ok   styles heard in the library are offered (9)
+  ok   a track menu offers similar-sounding tracks
+  ok   «Sounds like» lists albums of other artists ['Тихий Час — Белый лист', 'Mirage Theory — Sand & Signal Remixes', 'Mirage Theory — Sand & Signal']
+  ok   a click opens that album
+  ok   «Remove» deletes the results and the models 0
+  ok   no page errors []
+  (34 s)
+
+times: {"language_en": 17, "tooltips": 9, "fb2k_prefs": 9, "folders": 17, "sound_ai": 34}
+
+1 failure(s)
